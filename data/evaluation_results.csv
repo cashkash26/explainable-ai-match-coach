@@ -1,0 +1,45 @@
+﻿scenario_id,description,runs_required,balls_remaining,wickets_remaining,required_run_rate,pressure,calculation_check,response_time_seconds,ai_explanation,factual_accuracy_1_to_5,clarity_1_to_5,beginner_usefulness_1_to_5,unsupported_claims,reviewer_notes
+S01,Comfortable T20 chase,50,60,8,5.0,Comfortable,True,4.6,"1. What's happening?
+The batting team has scored 100 runs and lost 2 wickets after 60 balls (10 overs) of the innings. They need 50 more runs from the remaining 60 balls (10 overs) to reach the target of 150 runs. The match is currently in progress and classified as a comfortable situation.
+
+2. Why does it matter?
+The batting team is in a strong position because they have plenty of wickets left (8 wickets remaining) and need less than a run a ball (requiring 50 runs from 60 balls). Their current run rate (how fast they are scoring) is 10.0 runs per over, while their required run rate is only 5.0 runs per over. 
+
+3. What are the risks?
+Even in a comfortable situation, cricket can change quickly. The main risks for the batting team would be losing quick wickets or slowing down their scoring rate too much, though the provided information does not detail specific upcoming bowling or batting events since player abilities and further events are not part of the verified data.
+
+4. What should I understand?
+- **Target:** The total number of runs needed to win (150).
+- **Run Rate:** The average number of runs scored per over. A higher current run rate (10.0) compared to the required run rate (5.0) means the batting team is scoring comfortably ahead of the pace needed.
+- **Wickets:** Players who get out. Keeping wickets in hand (8 remaining) gives the batting team stability.
+- *Note:* Because the provided information is limited, we only know these specific numbers and cannot predict how the rest of the match will unfold.",,,,,
+S02,High pressure T20 chase,48,24,5,12.0,High pressure,True,7.51,"1. What's happening?
+Based on the provided verified match information, the batting team has scored 112 runs while losing 5 wickets after 96 balls (which is 16 overs) of play. They are chasing a target of 160 runs set by the opposing team. There are 24 balls (4 overs) remaining in the innings, and the batting team still needs 48 more runs to win. The match is currently in progress and has been classified as a high-pressure situation.
+
+2. Why does it matter?
+This situation is important because the match is getting close to the end. The batting team needs 48 runs from the final 24 balls. In cricket terms, their current run rate (how fast they have been scoring runs so far) is 7.0 runs per over, but the required run rate (how fast they need to score now) has risen to 12.0 runs per over. 
+
+3. What are the risks?
+The main risks for the batting team come from the combination of needing many runs quickly and having limited resources left. They only have 5 wickets remaining, meaning half of their batters are already out. Furthermore, because the required run rate is much higher than their current run rate, the batters may feel pressured to hit boundaries (fours and sixes) on almost every ball, which increases the risk of getting out and losing their remaining wickets.
+
+4. What should I understand?
+To understand this part of the game, it helps to know a few basic cricket terms provided in the data:
+* **Target:** The total number of runs (160) the batting team needs to score to win.
+* **Run Rate:** The average number of runs a team scores in an over (6 balls). A higher required run rate means the batting team must score much faster than they did earlier in the match.
+* **Wickets Remaining:** The number of batters who can still get out before the innings ends. 
+
+Please note that exact player names, specific bowler details, and weather conditions are missing from the provided information, so those factors cannot be included in this explanation.",,,,,
+S03,Critical T20 chase,30,12,3,15.0,Critical,True,4.87,"1. What's happening?
+Based on the verified match information, the batting team has scored 150 runs and lost 7 wickets after 108 balls (which equals 18 overs, since there are 6 balls in an over). They need a total of 180 runs to win, which means 30 runs are still required from the final 12 balls (2 overs) remaining in the match. The match is currently in progress and classified as a critical situation.
+
+2. Why does it matter?
+This situation is important because the game is very close to ending. The batting team has only 3 wickets remaining, meaning they can only afford to lose 3 more batsmen before they are all out. At the same time, they need to score quickly because only 12 balls are left to make the 30 runs required.
+
+3. What are the risks?
+The verified data shows that the batting team's current run rate (how fast they have been scoring runs overall) is 8.33 runs per over, but their required run rate is 15.0 runs per over. This means they need to score almost twice as fast as their previous average to reach the target. Because they have only 3 wickets left and need a high number of runs quickly, the risk of losing remaining wickets or failing to score enough runs before the balls run out is very high.
+
+4. What should I understand?
+- **Target and Runs Required:** The target is the total number of runs (180) needed to win. The runs required (30) is how many more are needed based on the current score (150).
+- **Run Rate:** Run rate is the average number of runs scored per over (6 balls). A higher required run rate means the batting team must hit boundaries (like 4s and 6s) very frequently.
+- **Wickets:** Wickets represent the batsmen getting out. Losing all 10 wickets ends the innings immediately, regardless of how many balls are left. 
+*Note: The provided information does not mention which teams are playing, the names of the batsmen or bowlers, or any other match events.*",,,,,

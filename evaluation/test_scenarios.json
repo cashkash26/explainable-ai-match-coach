@@ -1,0 +1,39 @@
+
+[
+    {
+        "scenario_id": "S01",
+        "description": "Comfortable T20 chase",
+        "target": 150,
+        "current_runs": 100,
+        "wickets_lost": 2,
+        "balls_bowled": 60,
+        "expected_runs_required": 50,
+        "expected_balls_remaining": 60,
+        "expected_wickets_remaining": 8,
+        "expected_required_run_rate": 5.0
+    },
+    {
+        "scenario_id": "S02",
+        "description": "High pressure T20 chase",
+        "target": 160,
+        "current_runs": 112,
+        "wickets_lost": 5,
+        "balls_bowled": 96,
+        "expected_runs_required": 48,
+        "expected_balls_remaining": 24,
+        "expected_wickets_remaining": 5,
+        "expected_required_run_rate": 12.0
+    },
+    {
+        "scenario_id": "S03",
+        "description": "Critical T20 chase",
+        "target": 180,
+        "current_runs": 150,
+        "wickets_lost": 7,
+        "balls_bowled": 108,
+        "expected_runs_required": 30,
+        "expected_balls_remaining": 12,
+        "expected_wickets_remaining": 3,
+        "expected_required_run_rate": 15.0
+    }
+]

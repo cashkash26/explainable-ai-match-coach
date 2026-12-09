@@ -1,0 +1,4 @@
+﻿scenario_id,recommendation_flag,prediction_flag,unsupported_player_claim_flag,total_flagged_patterns,recommendation_patterns_found,prediction_patterns_found,player_claim_patterns_found,human_review_required
+S01,False,False,False,0,,,,Review still required
+S02,True,False,False,1,\bhit boundaries\b,,,Yes
+S03,True,False,False,2,\bmust hit\b; \bhit boundaries\b,,,Yes
