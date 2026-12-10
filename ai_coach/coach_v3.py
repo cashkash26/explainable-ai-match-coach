@@ -1,6 +1,7 @@
 
 import os
-import time
+import streamlit as st
+from dotenv import load_dotenv
 
 from dotenv import load_dotenv
 from google import genai
@@ -13,10 +14,17 @@ from ai_coach.prompts_v3 import (
 
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+load_dotenv()
+
+try:
+    API_KEY = st.secrets.get("GEMINI_API_KEY")
+except Exception:
+    API_KEY = None
+
+API_KEY = API_KEY or os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    raise ValueError("Gemini API key not found. Check your .env file.")
+    raise ValueError("Gemini API key not found. Check Streamlit Secrets or .env.")
 
 client = genai.Client(api_key=API_KEY)
 
