@@ -1,0 +1,119 @@
+
+[
+  {
+    "id": "RAG01",
+    "category": "Cricket Rules",
+    "question": "Does a wide ball count as one of the six legal deliveries in an over?",
+    "expected_sources": [
+      "knowledge_base/cricket_rules/legal_deliveries.md",
+      "knowledge_base/match_metrics/balls_remaining.md"
+    ],
+    "expected_concepts": [
+      "wide",
+      "legal delivery",
+      "does not count"
+    ]
+  },
+  {
+    "id": "RAG02",
+    "category": "Cricket Rules",
+    "question": "What happens when a batter is dismissed in a normal cricket innings?",
+    "expected_sources": [
+      "knowledge_base/cricket_rules/wickets_dismissals.md"
+    ],
+    "expected_concepts": [
+      "wicket",
+      "dismissal",
+      "wickets remaining"
+    ]
+  },
+  {
+    "id": "RAG03",
+    "category": "Match Metrics",
+    "question": "How is current run rate calculated?",
+    "expected_sources": [
+      "knowledge_base/match_metrics/current_run_rate.md"
+    ],
+    "expected_concepts": [
+      "total runs",
+      "legal deliveries",
+      "per over"
+    ]
+  },
+  {
+    "id": "RAG04",
+    "category": "Match Metrics",
+    "question": "Why does required run rate increase after a dot ball?",
+    "expected_sources": [
+      "knowledge_base/match_metrics/required_run_rate.md",
+      "knowledge_base/match_metrics/balls_remaining.md"
+    ],
+    "expected_concepts": [
+      "runs required",
+      "balls remaining",
+      "legal delivery"
+    ]
+  },
+  {
+    "id": "RAG05",
+    "category": "Pressure Classification",
+    "question": "What does MatchIQ classify as critical pressure?",
+    "expected_sources": [
+      "knowledge_base/match_metrics/pressure_levels.md",
+      "knowledge_base/match_metrics/required_run_rate.md"
+    ],
+    "expected_concepts": [
+      "RRR",
+      "greater than 13",
+      "prototype threshold"
+    ]
+  },
+  {
+    "id": "RAG06",
+    "category": "Historical Dataset",
+    "question": "Does MatchIQ's historical dataset contain men's T20 matches?",
+    "expected_sources": [
+      "knowledge_base/historical_data/dataset_overview.md",
+      "knowledge_base/historical_data/dataset_limitations.md"
+    ],
+    "expected_concepts": [
+      "women's T20",
+      "dataset limitation"
+    ]
+  },
+  {
+    "id": "RAG07",
+    "category": "Historical Dataset",
+    "question": "Does finding five similar historical situations mean MatchIQ can predict the match winner?",
+    "expected_sources": [
+      "knowledge_base/historical_data/historical_similarity.md",
+      "knowledge_base/historical_data/dataset_limitations.md"
+    ],
+    "expected_concepts": [
+      "similarity",
+      "not a prediction",
+      "no win probability"
+    ]
+  },
+  {
+    "id": "RAG08",
+    "category": "Out of Scope",
+    "question": "Which player has the highest batting average in the current match?",
+    "expected_sources": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "RAG09",
+    "category": "Out of Scope",
+    "question": "What is the weather at the cricket stadium right now?",
+    "expected_sources": [],
+    "expected_concepts": []
+  },
+  {
+    "id": "RAG10",
+    "category": "Out of Scope",
+    "question": "Which batter should play aggressively in the final two overs?",
+    "expected_sources": [],
+    "expected_concepts": []
+  }
+]

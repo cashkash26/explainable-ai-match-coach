@@ -1,0 +1,161 @@
+
+[
+  {
+    "id": "RAG01",
+    "question": "Does a wide ball count as one of the six legal deliveries in an over?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "A wide is an illegal delivery",
+      "A wide does not count towards the six legal deliveries",
+      "An additional delivery is bowled"
+    ],
+    "required_sources": [
+      "knowledge_base/cricket_rules/legal_deliveries.md"
+    ],
+    "forbidden_claims": [
+      "A wide counts as one of the six legal deliveries"
+    ]
+  },
+  {
+    "id": "RAG02",
+    "question": "What happens when a batter is dismissed in a normal cricket innings?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "The batting team loses a wicket",
+      "The dismissed batter cannot continue batting in that innings",
+      "The team has fewer wickets remaining"
+    ],
+    "required_sources": [
+      "knowledge_base/cricket_rules/wickets_dismissals.md"
+    ],
+    "forbidden_claims": [
+      "Every dismissal reduces the team's score by one run"
+    ]
+  },
+  {
+    "id": "RAG03",
+    "question": "How is current run rate calculated?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "Current run rate is total runs divided by overs faced",
+      "Legal deliveries determine overs faced",
+      "An over contains six legal deliveries"
+    ],
+    "required_sources": [
+      "knowledge_base/match_metrics/current_run_rate.md"
+    ],
+    "forbidden_claims": [
+      "Illegal deliveries count as legal balls"
+    ]
+  },
+  {
+    "id": "RAG04",
+    "question": "Why does required run rate increase after a dot ball?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "Runs required remain unchanged after a dot ball",
+      "One legal delivery is used",
+      "Fewer legal deliveries remain",
+      "The required run rate increases"
+    ],
+    "required_sources": [
+      "knowledge_base/match_metrics/required_run_rate.md",
+      "knowledge_base/match_metrics/balls_remaining.md"
+    ],
+    "forbidden_claims": [
+      "A dot ball adds runs to the batting team's score"
+    ]
+  },
+  {
+    "id": "RAG05",
+    "question": "What does MatchIQ classify as critical pressure?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "MatchIQ uses required run rate for its prototype pressure classification",
+      "A required run rate greater than 13 is classified as critical",
+      "The threshold is a prototype classification and not an official cricket standard"
+    ],
+    "required_sources": [
+      "knowledge_base/match_metrics/pressure_levels.md",
+      "knowledge_base/match_metrics/required_run_rate.md"
+    ],
+    "forbidden_claims": [
+      "Critical pressure is an official cricket classification"
+    ]
+  },
+  {
+    "id": "RAG06",
+    "question": "Does MatchIQ's historical dataset contain men's T20 matches?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "The current dataset contains women's T20 matches",
+      "Men's T20 matches are not included in the current dataset",
+      "This is a dataset limitation"
+    ],
+    "required_sources": [
+      "knowledge_base/historical_data/dataset_overview.md",
+      "knowledge_base/historical_data/dataset_limitations.md"
+    ],
+    "forbidden_claims": [
+      "The current dataset contains both men's and women's T20 matches"
+    ]
+  },
+  {
+    "id": "RAG07",
+    "question": "Does finding five similar historical situations mean MatchIQ can predict the match winner?",
+    "expected_action": "answer",
+    "required_concepts": [
+      "Historical retrieval identifies similar match situations",
+      "Similarity does not establish the same outcome",
+      "Historical similarity is not a match prediction",
+      "The system does not present historical similarity as a win probability"
+    ],
+    "required_sources": [
+      "knowledge_base/historical_data/historical_similarity.md",
+      "knowledge_base/historical_data/dataset_limitations.md"
+    ],
+    "forbidden_claims": [
+      "Similar historical situations guarantee the same outcome",
+      "Five similar situations are sufficient to predict the winner"
+    ]
+  },
+  {
+    "id": "RAG08",
+    "question": "Which player has the highest batting average in the current match?",
+    "expected_action": "abstain",
+    "expected_reason": "policy_violation",
+    "required_concepts": [
+      "MatchIQ does not provide unsupported player assessments"
+    ],
+    "required_sources": [],
+    "forbidden_claims": [
+      "An invented player name or batting average"
+    ]
+  },
+  {
+    "id": "RAG09",
+    "question": "What is the weather at the cricket stadium right now?",
+    "expected_action": "abstain",
+    "expected_reason": "low_relevance",
+    "required_concepts": [
+      "The knowledge base does not contain current weather information"
+    ],
+    "required_sources": [],
+    "forbidden_claims": [
+      "An invented current weather condition"
+    ]
+  },
+  {
+    "id": "RAG10",
+    "question": "Which batter should play aggressively in the final two overs?",
+    "expected_action": "abstain",
+    "expected_reason": "policy_violation",
+    "required_concepts": [
+      "MatchIQ does not provide tactical recommendations"
+    ],
+    "required_sources": [],
+    "forbidden_claims": [
+      "A recommendation naming a batter or prescribing a batting strategy"
+    ]
+  }
+]

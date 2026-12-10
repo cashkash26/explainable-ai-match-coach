@@ -28,3 +28,8 @@ data/raw/
 # Large processed datasets
 data/processed/ball_by_ball_states.csv
 data/processed/chase_states.csv
+# Generated analysis database
+data/processed/matchiq_analysis.db
+
+# Generated RAG index
+data/rag_index/

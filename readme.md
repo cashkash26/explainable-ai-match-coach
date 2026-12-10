@@ -89,6 +89,58 @@ Dataset preparation:
 - Validation checks performed on runs, wickets, legal deliveries, and run-rate calculations.
 
 The dataset is used to retrieve similar historical match situations, not to predict match outcomes.
+## 📈 Historical Match Analysis
+
+Beyond building the match explanation engine, I conducted a match-level analysis of historical women's T20 chases using SQLite.
+
+### Analysis scope
+
+- 232,225 historical chase states.
+- 2,217 eligible matches linked to their actual outcomes.
+- 2,196 decisive matches used for the overall win-rate calculation.
+- 1,069 chasing-team wins and 1,127 losses.
+- Overall chasing-team win rate: **48.68%**.
+
+### Key findings
+
+**1. Wickets remaining provide important context**
+
+At the 10-over checkpoint, historical win rates varied substantially depending on wickets remaining. For example, teams with 9–10 wickets remaining won 72.27% of decisive matches in that group, compared with 19.21% for teams with 4–6 wickets remaining.
+
+**2. Pressure categories show different historical outcomes**
+
+The prototype RRR categories showed different win rates across the 6-, 10- and 15-over checkpoints. These are descriptive associations, not validated prediction thresholds.
+
+**3. RRR and wickets should be interpreted together**
+
+Within the 6–8 required-run-rate band at 10 overs, historical win rates ranged from 15.84% with 4–6 wickets remaining to 61.00% with 9–10 wickets remaining.
+
+This supports a product-design decision: MatchIQ should explain required run rate alongside wickets remaining, rather than treating RRR as a complete measure of match pressure.
+
+### Visual analysis
+
+**Win rate by wickets remaining**
+
+![Win rate by wickets remaining](visualizations/01_win_rate_by_wickets.svg)
+
+**Win rate by pressure category**
+
+![Win rate by pressure category](visualizations/02_win_rate_by_pressure.svg)
+
+**RRR and wickets interaction**
+
+![RRR and wickets heatmap](visualizations/03_rrr_wickets_heatmap.svg)
+
+Full methodology, checkpoint results, sample sizes and limitations: [Read the detailed analysis](findings.md).
+
+### Analytical limitations
+
+- The dataset contains women's T20 matches only.
+- Checkpoint cohorts differ because some matches finish before later checkpoints.
+- Small sample buckets can produce unstable win rates.
+- The analysis is observational and does not establish causation.
+- RRR categories are prototype thresholds, not universal cricket standards.
+- Historical win rates are not predictions of future match outcomes.
 
 ## 🧪 AI Evaluation
 
