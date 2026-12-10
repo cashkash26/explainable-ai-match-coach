@@ -1,33 +1,45 @@
+# MatchIQ | Explainable AI Match Coach
 
-# MatchIQ – Explainable AI Match Coach 🏏
+**An independent AI product prototype exploring how generative AI and historical match data can make T20 cricket easier to understand.**
 
-MatchIQ is an AI-powered cricket match understanding tool designed to help beginner cricket players understand what is happening during a T20 run chase.
+[Repository](https://github.com/cashkash26/explainable-ai-match-coach)
 
-Instead of simply displaying a scorecard, MatchIQ combines deterministic match calculations, historical match-situation retrieval, and generative AI to explain match situations in simple language.
+---
 
-**Core idea:** Help beginners understand the numbers behind a cricket match without giving unsupported tactical advice or making predictions.
+## 1. Overview
 
-## 🎯 Problem Statement
+MatchIQ is an AI-powered cricket match understanding tool designed to help beginner cricket viewers interpret situations during a T20 run chase.
 
-Cricket scorecards contain useful information such as runs required, balls remaining, wickets remaining, and run rates.
+A conventional scorecard displays runs, wickets, overs and run rates. MatchIQ adds a contextual explanation layer that connects these metrics and explains what they mean together.
 
-However, beginners may struggle to understand:
-- What the required run rate means.
-- Why a team might be under pressure.
-- How wickets remaining affect the match situation.
-- How the current situation compares with historical match situations.
+The system combines:
+- Deterministic cricket match calculations.
+- Retrieval of comparable historical match situations.
+- Gemini-powered, beginner-friendly explanations.
+- Automated evaluation and reliability checks.
 
-MatchIQ aims to bridge this understanding gap through beginner-friendly AI explanations.
+**Product principle:** Explain the match situation, not predict its outcome or prescribe definitive tactical decisions.
 
-## 👥 Target Users
+## 2. Product Opportunity
 
-Beginner cricket players and viewers who want to understand match situations beyond the scorecard.
+Beginners may understand individual scorecard values without fully understanding how they interact.
 
-## ⚙️ How MatchIQ Works
+For example:
+- What does the required run rate indicate?
+- Why does the number of wickets remaining matter?
+- Why can the same required run rate represent different match situations?
+- How does the current situation compare with historical matches?
 
-MatchIQ consists of three main components:
+MatchIQ explores whether contextual, AI-generated explanations can help bridge this understanding gap.
 
-### 1. Match Intelligence Engine
+This is an independent product hypothesis. It has not been validated using internal Hitwicket user data.
+
+## 3. How It Works
+
+MatchIQ has three principal components.
+
+### A. Match Intelligence Engine
+
 A deterministic Python engine that:
 - Validates match inputs.
 - Calculates runs required and balls remaining.
@@ -35,87 +47,111 @@ A deterministic Python engine that:
 - Classifies match pressure using prototype thresholds.
 - Retrieves similar historical match situations.
 
-### 2. Explainable AI Coach
+### B. Explainable AI Coach
+
 Uses Google's Gemini API to:
 - Explain match metrics in beginner-friendly language.
-- Describe why a match situation matters.
+- Connect different match variables.
 - Explain relevant historical comparisons.
-- Avoid unsupported player claims, tactical recommendations, and match outcome predictions.
+- Use retrieved cricket knowledge as supporting context.
+- Avoid unsupported player claims, tactical recommendations and match outcome predictions.
 
-### 3. AI Evaluation System
-Evaluates the quality and reliability of AI-generated explanations through:
+### C. Evaluation and Reliability Layer
+
+Assesses system behaviour through:
 - Scenario-based evaluation.
 - Prompt comparison.
-- Human review of factual accuracy, clarity, and usefulness.
+- RAG answer-quality evaluation.
 - Automated phrase-based guardrail checks.
-- Live reliability tracking, including response time and retry attempts.
+- Human review of factual accuracy, clarity and usefulness.
+- Response-time and retry logging.
 
-## 🏗️ Architecture
+### Architecture
 
 ```text
 User enters match situation
           |
           v
-Input Validation
+    Input Validation
           |
           v
-Match Intelligence Engine
+ Match Intelligence Engine
           |
           +------> Match Metrics
           |
-          +------> Historical Situation Retrieval
+          +------> Historical Retrieval
           |
           v
-Gemini AI Coach
+     Gemini AI Coach
+          |
+          +------> Retrieved Cricket Knowledge
           |
           v
-AI Guardrail Checks
+    Guardrail Checks
           |
           v
-Beginner-friendly Explanation
+ Beginner-friendly Explanation
           |
           v
-Evaluation and Reliability Logging
+ Evaluation and Reliability Logging
 ```
 
-## 📊 Dataset
+The match calculations are performed separately from the language model. This gives the AI structured inputs rather than relying on it to perform cricket arithmetic independently.
 
-The historical context engine uses a dataset of women's T20 cricket matches.
+## 4. Historical Dataset and Analysis
 
-Dataset preparation:
-- 2,251 source JSON match files audited.
-- 2,217 eligible matches with valid second-innings targets.
-- 232,225 historical chase-delivery states extracted.
-- Validation checks performed on runs, wickets, legal deliveries, and run-rate calculations.
+The historical context engine uses women's T20 cricket data.
 
-The dataset is used to retrieve similar historical match situations, not to predict match outcomes.
-## 📈 Historical Match Analysis
+### Dataset preparation
 
-Beyond building the match explanation engine, I conducted a match-level analysis of historical women's T20 chases using SQLite.
+| Processing stage | Volume |
+|:---|---:|
+| Source JSON files audited | 2,251 |
+| Innings processed | 4,498 |
+| Ball-by-ball records processed | 511,763 |
+| Eligible matches | 2,217 |
+| Historical chase states extracted | 232,225 |
+| Match outcomes successfully joined | 2,217 / 2,217 |
 
-### Analysis scope
+Validation included checks on runs, wickets, legal deliveries and run-rate calculations.
 
-- 232,225 historical chase states.
-- 2,217 eligible matches linked to their actual outcomes.
-- 2,196 decisive matches used for the overall win-rate calculation.
-- 1,069 chasing-team wins and 1,127 losses.
-- Overall chasing-team win rate: **48.68%**.
+### Historical outcome analysis
+
+I also conducted match-level analysis using SQLite to investigate how wickets remaining and required run rate relate to historical chase outcomes.
+
+| Outcome measure | Result |
+|:---|---:|
+| Eligible matches | 2,217 |
+| Decisive matches | 2,196 |
+| No-result matches | 8 |
+| Tied matches | 13 |
+| Chasing-team wins | 1,069 |
+| Chasing-team losses | 1,127 |
+| Overall chasing-team win rate among decisive matches | 48.68% |
 
 ### Key findings
 
-**1. Wickets remaining provide important context**
+**Finding 1 — Wickets remaining provide important context.**
 
-At the 10-over checkpoint, historical win rates varied substantially depending on wickets remaining. For example, teams with 9–10 wickets remaining won 72.27% of decisive matches in that group, compared with 19.21% for teams with 4–6 wickets remaining.
+At the 10-over checkpoint, the following historical win rates were observed:
 
-**2. Pressure categories show different historical outcomes**
+| Wickets remaining | Wins | Matches | Win rate |
+|:---|---:|---:|---:|
+| 9–10 | 318 | 440 | 72.27% |
+| 4–6 | 97 | 505 | 19.21% |
 
-The prototype RRR categories showed different win rates across the 6-, 10- and 15-over checkpoints. These are descriptive associations, not validated prediction thresholds.
+**Finding 2 — Required run rate and wickets should be interpreted together.**
 
-**3. RRR and wickets should be interpreted together**
+Within the 6–8 runs-per-over required-rate category at 10 overs:
 
-Within the 6–8 required-run-rate band at 10 overs, historical win rates ranged from 15.84% with 4–6 wickets remaining to 61.00% with 9–10 wickets remaining.
+| Wickets remaining | Wins | Matches | Win rate |
+|:---|---:|---:|---:|
+| 9–10 | 61 | 100 | 61.00% |
+| 4–6 | 16 | 101 | 15.84% |
 
-This supports a product-design decision: MatchIQ should explain required run rate alongside wickets remaining, rather than treating RRR as a complete measure of match pressure.
+**Product implication:** Required run rate alone does not communicate the full context of a chase. Match explanations should also consider wickets remaining.
+
+These results are descriptive historical associations, not predictions or calibrated probabilities.
 
 ### Visual analysis
 
@@ -127,11 +163,11 @@ This supports a product-design decision: MatchIQ should explain required run rat
 
 ![Win rate by pressure category](visualizations/02_win_rate_by_pressure.svg)
 
-**RRR and wickets interaction**
+**Required run rate and wickets interaction**
 
-![RRR and wickets heatmap](visualizations/03_rrr_wickets_heatmap.svg)
+![Required run rate and wickets heatmap](visualizations/03_rrr_wickets_heatmap.svg)
 
-Full methodology, checkpoint results, sample sizes and limitations: [Read the detailed analysis](findings.md).
+For the full methodology, checkpoint results, sample sizes and limitations, see [findings.md](findings.md).
 
 ### Analytical limitations
 
@@ -139,60 +175,120 @@ Full methodology, checkpoint results, sample sizes and limitations: [Read the de
 - Checkpoint cohorts differ because some matches finish before later checkpoints.
 - Small sample buckets can produce unstable win rates.
 - The analysis is observational and does not establish causation.
-- RRR categories are prototype thresholds, not universal cricket standards.
-- Historical win rates are not predictions of future match outcomes.
+- Required-run-rate categories are prototype thresholds, not universal cricket standards.
+- Historical win rates must not be interpreted as predictions of future match outcomes.
 
-## 🧪 AI Evaluation
+## 5. AI Evaluation
 
-The project includes:
-- Multiple prompt versions and prompt comparison.
-- Scenario-based testing.
-- Automated guardrail checks.
-- Human evaluation of AI explanations.
-- Live API reliability and latency logging.
+The project includes scenario-based testing, prompt comparison, RAG evaluation and automated guardrail checks.
 
-The current evaluation framework is a prototype. Automated phrase matching is heuristic-based and may produce false positives or miss contextual violations. Human review remains important.
+### Initial evaluation snapshot
 
-## 🛠️ Technology Stack
+| Evaluation measure | Result |
+|:---|---:|
+| Expected system actions | 10 / 10 |
+| Abstention-reason checks | 3 / 3 |
+| Exact concept coverage | 2 / 26 |
+| Equivalent-aware concept coverage | 24 / 26 |
+| Forbidden-claim pattern matches | 0 / 10 |
+| Automated Python tests | 45 passed |
 
-- Python
-- Streamlit
-- Google Gemini API
-- Google Gen AI SDK
-- CSV and JSON
-- Pytest
-- Git and GitHub
+**Interpreting the results**
 
-## 🚀 Running Locally
+- Equivalent-aware concept coverage is 92.31%. It recognises semantically equivalent answers, not only exact wording.
+- This is a concept-coverage measure, not a factual accuracy score.
+- Forbidden-claim checks use phrase-based patterns and cannot guarantee detection of every contextual violation.
+- The automated test suite covers implemented test cases, not every possible real-world situation.
 
-### 1. Clone the repository
+These are prototype evaluation results, not guarantees of production reliability. Human review remains important.
+
+## 6. Product Research and Validation
+
+The project also includes exploratory product research and a proposed user-validation plan.
+
+### Exploratory player-review research
+
+A preliminary sample of 23 publicly visible Google Play and Apple App Store review records was collected.
+
+Topics explored included:
+- Perceived fairness.
+- Matchmaking.
+- Technical reliability.
+- Progression and monetisation.
+- Onboarding and gameplay.
+
+Some entries are paraphrased summaries rather than verbatim quotations. The sample is not representative of the entire Hitwicket player base and does not establish a confirmed user problem.
+
+### Planned beginner-user study
+
+A formative study with five beginner participants is designed to compare three experiences:
+
+| Variant | Experience |
+|:---|:---|
+| A | Conventional scorecard |
+| B | Scorecard with predefined explanations |
+| C | MatchIQ AI-generated explanations |
+
+Proposed measures include comprehension, time to understand, clarity, usefulness and confidence.
+
+**Status: Planned, not conducted. No user-study results or measured comprehension improvements are claimed.**
+
+### Product documentation
+
+| Document | Purpose |
+|:---|:---|
+| [Product opportunity](product_opportunity.md) | Problem hypothesis and exploratory research |
+| [Product metrics and experiment](product_metrics_experiment.md) | Proposed success metrics and experiment design |
+| [User test plan](user_test_plan.md) | Beginner-user testing methodology |
+| [User test scenarios](user_test_scenarios.md) | Standardised scenarios and answer keys |
+| [Historical findings](findings.md) | Data methodology and analytical results |
+
+## 7. Technology Stack
+
+| Area | Technology |
+|:---|:---|
+| Programming language | Python |
+| Application interface | Streamlit |
+| Generative AI | Google Gemini API |
+| AI integration | Google Gen AI SDK |
+| Historical analysis | SQLite |
+| Data formats | CSV, JSON |
+| Retrieval | Retrieval-Augmented Generation (RAG) |
+| Testing | Pytest |
+| Version control | Git, GitHub |
+
+## 8. Run Locally
+
+### Prerequisites
+- Python installed.
+- A Google Gemini API key.
+
+### Step 1 — Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/cashkash26/explainable-ai-match-coach.git
 cd explainable-ai-match-coach
 ```
 
-### 2. Create a virtual environment
+### Step 2 — Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the environment
-
-Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### Step 3 — Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the Gemini API key
+### Step 4 — Configure the API key
 
 Create a `.env` file in the project root:
 
@@ -202,37 +298,36 @@ GEMINI_API_KEY=your_api_key_here
 
 Never commit your `.env` file or expose your API key.
 
-### 6. Run the application
+### Step 5 — Run MatchIQ
 
 ```bash
 python -m streamlit run app.py
 ```
 
-## ⚠️ Current Limitations
+## 9. Current Limitations and Future Work
 
-- The historical dataset contains women's T20 matches and may not represent every cricket format or playing context.
-- Similar historical situations do not imply similar outcomes.
-- Pressure classification thresholds are prototype rules and require further validation.
-- Historical retrieval uses a simple weighted distance metric that has not yet been calibrated.
-- AI guardrails use phrase matching and are not a complete semantic safety system.
-- AI explanations may require human review.
-- The project does not provide tactical recommendations or predict match outcomes.
+| Current limitation | Potential next step |
+|:---|:---|
+| Women's T20 dataset only | Expand to additional formats and datasets |
+| Uncalibrated historical similarity metric | Validate and improve retrieval distance |
+| Prototype pressure thresholds | Evaluate thresholds across more match situations |
+| Limited RAG evaluation set | Expand factuality and answer-quality testing |
+| Phrase-based guardrails | Improve contextual evaluation and human review |
+| Beginner comprehension hypothesis unvalidated | Conduct the planned usability study |
+| No public deployment | Deploy and collect feedback |
 
-## 🔭 Future Improvements
+MatchIQ does not currently provide tactical recommendations, predict match outcomes or integrate with Hitwicket.
 
-- Retrieval-Augmented Generation (RAG) for grounded cricket knowledge explanations.
-- Improved AI evaluation and regression testing.
-- Automated testing and deployment through GitHub Actions.
-- Latency and API cost optimisation.
-- Beginner-user experiments to measure improvement in match understanding.
-- Public deployment and user feedback collection.
+## 10. Project Status
 
-## 📌 Project Status
+**Completed:** Historical data processing, SQLite analysis, match intelligence engine, AI explanation prototype, initial RAG evaluation, automated tests and product experiment design.
 
-An independently developed AI product prototype exploring explainable AI, cricket match intelligence, and responsible AI evaluation.
+**Pending:** Beginner-user validation, broader reliability evaluation, retrieval calibration and public deployment.
 
-This is not an official integration with any cricket gaming company.
+The project follows an end-to-end AI product development approach:
+
+**Explore a product opportunity → Analyse historical data → Design the experience → Build the prototype → Evaluate AI behaviour → Plan user validation.**
 
 ---
 
-**Built as an AI Product Management portfolio project.**
+*MatchIQ is an independently developed AI Product Management portfolio project. It is not an official Hitwicket product or integration.*
