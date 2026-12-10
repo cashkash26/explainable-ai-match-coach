@@ -1,10 +1,11 @@
 
 import csv
+import gzip
 from pathlib import Path
 from functools import lru_cache
 
 
-DATA_FILE = Path("data/processed/chase_states.csv")
+DATA_FILE = Path("data/processed/chase_states.csv.gz")
 
 
 @lru_cache(maxsize=1)
@@ -15,11 +16,10 @@ def load_historical_states():
 
     historical_states = []
 
-    with open(DATA_FILE, "r", encoding="utf-8-sig", newline="") as file:
+    with gzip.open(DATA_FILE, "rt", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
-
             if not row.get("runs_required") or not row.get("balls_remaining"):
                 continue
 
@@ -45,16 +45,13 @@ def find_similar_situations(
 ):
     """
     Find the closest historical match situations.
-
     Each historical match appears only once in the final results.
     """
 
     historical_states = load_historical_states()
-
     scored_states = []
 
     for state in historical_states:
-
         runs_difference = abs(
             state["runs_required"] - current_runs_required
         ) / 50
@@ -78,7 +75,6 @@ def find_similar_situations(
     best_per_match = {}
 
     for distance, state in scored_states:
-
         match_id = state["match_id"]
 
         if (

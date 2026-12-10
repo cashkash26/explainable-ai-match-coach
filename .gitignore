@@ -27,7 +27,11 @@ data/raw/
 
 # Large processed datasets
 data/processed/ball_by_ball_states.csv
+# Keep compressed historical states available for deployment
 data/processed/chase_states.csv
+
+# Ignore the uncompressed generated datasets
+data/processed/ball_by_ball_states.csv
 # Generated analysis database
 data/processed/matchiq_analysis.db
 
